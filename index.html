@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RAJA BALWANT SINGH COLLEGE AGRA</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 20px;
+      background: #f5f7fb;
+    }
+
+    #logo {
+      width: 180px;
+      height: auto;
+      margin-bottom: 15px;
+    }
+
+    h1 {
+      text-transform: uppercase;
+      color: #003366;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      color: #444;
+      margin-bottom: 25px;
+    }
+
+    form {
+      margin-bottom: 20px;
+    }
+
+    input[type="text"],
+    input[type="date"] {
+      padding: 10px;
+      width: 260px;
+      margin: 10px 0;
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
+      font-size: 16px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    button {
+      background-color: #003366;
+      color: white;
+      border: none;
+      padding: 12px 22px;
+      font-size: 16px;
+      cursor: pointer;
+      border-radius: 6px;
+    }
+
+    button:hover {
+      background-color: #0055a5;
+    }
+
+    #error {
+      font-size: 18px;
+      color: red;
+      margin-top: 20px;
+    }
+
+    #result {
+      margin-top: 25px;
+    }
+
+    .card {
+      background: white;
+      max-width: 330px;
+      margin: auto;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    .student-photo {
+      width: 170px;
+      height: 210px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 3px solid #003366;
+      margin-bottom: 15px;
+    }
+  </style>
+</head>
+<body>
+  <!-- College Logo -->
+  <img
+    id="logo"
+    src="logo.png"
+    alt="College Logo"
+  />
+
+  <h1>RAJA BALWANT SINGH COLLEGE AGRA</h1>
+  <h2>CHECK YOUR REGISTRATION</h2>
+  
+  <form id="registrationForm">
+    <input
+      type="text"
+      id="name"
+      placeholder="Enter your name"
+      required
+    />
+
+    <input
+      type="text"
+      id="fatherName"
+      placeholder="Enter father's name"
+      required
+    />
+
+    <input
+      type="date"
+      id="dob"
+      required
+    />
+
+    <button type="submit">
+      Check Registration
+    </button>
+  </form>
+  
+  <div id="result"></div>
+  <div id="error"></div>
+
+  <script>
+    document
+      .getElementById('registrationForm')
+      .addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const name = document
+          .getElementById('name')
+          .value
+          .trim()
+          .toLowerCase();
+
+        const fatherName = document
+          .getElementById('fatherName')
+          .value
+          .trim()
+          .toLowerCase();
+
+        const dob = document
+          .getElementById('dob')
+          .value;
+
+        document.getElementById('result').innerHTML = '';
+        document.getElementById('error').textContent = '';
+
+        const correctName = 'shivam kumar';
+        const correctFatherName = 'mr subhash kumar';
+
+        if (
+          name === correctName &&
+          fatherName === correctFatherName
+        ) {
+          document.getElementById('result').innerHTML = `
+            <div class="card">
+              <!-- Student Photo -->
+              <img
+                src="photo2.jpg"
+                alt="Student Photo"
+                class="student-photo"
+              />
+
+              <p>
+                <strong>Name:</strong>
+                Shivam Kumar
+              </p>
+
+              <p>
+                <strong>Father Name:</strong>
+                Mr Subhash Kumar
+              </p>
+
+              <p>
+                <strong>Registration Number:</strong>
+                1462
+              </p>
+
+              <p>
+                <strong>Post:</strong>
+                Clerk
+              </p>
+            </div>
+          `;
+        } else {
+          document.getElementById('error').textContent =
+            'No matching registration found. Please check your details.';
+        }
+      });
+  </script>
+</body>
+</html>
